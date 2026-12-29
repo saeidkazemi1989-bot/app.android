@@ -280,9 +280,15 @@ object SelfReview {
             when (fs.verdict) {
                 "درست" -> out.add(Finding(true, 0, fs.name + " درست کار کرد",
                     "وقتی مثبت بود بازده نسبی " + sp(fs.pos.excess) + " (" + fs.pos.n + " مورد)، وقتی منفی بود " + sp(fs.neg.excess) + " (" + fs.neg.n + " مورد)."))
-                "غلط" -> out.add(Finding(false, if (abs(fs.diff) > 1) 2 else 1, fs.name + " برعکس عمل کرد",
-                    "وقتی مثبت بود بازده نسبی " + sp(fs.pos.excess) + " (" + fs.pos.n + " مورد)، وقتی منفی بود " + sp(fs.neg.excess) + " (" + fs.neg.n + " مورد).",
-                    "وزن این عامل کم یا جهتش بازبینی شود."))
+                "غلط" -> {
+                    // عاملی که قبلاً غیرفعال شده (اثرش در امتیاز حساب نمی‌شود) دیگر «اشتباه مهم» نیست
+                    val title = fs.name.removePrefix("عامل تخصصی: ")
+                    val muted = fs.name != title && com.saeidkazemi.trader.analysis.ProAnalysis.mutedTitles.any { it.substringAfter(":") == title }
+                    out.add(Finding(false, if (muted) 0 else if (abs(fs.diff) > 1) 2 else 1,
+                        fs.name + " برعکس عمل کرد" + (if (muted) " (غیرفعال شده؛ در امتیاز حساب نمی‌شود)" else ""),
+                        "وقتی مثبت بود بازده نسبی " + sp(fs.pos.excess) + " (" + fs.pos.n + " مورد)، وقتی منفی بود " + sp(fs.neg.excess) + " (" + fs.neg.n + " مورد).",
+                        if (muted) null else "وزن این عامل کم یا جهتش بازبینی شود."))
+                }
             }
         }
 

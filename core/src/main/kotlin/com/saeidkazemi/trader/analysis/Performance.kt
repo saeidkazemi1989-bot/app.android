@@ -135,6 +135,7 @@ object Performance {
             r.contains("تخصصی") -> "شرایط تخصصی"
             r.contains("ضعیف") -> "ضعیف شدن سیگنال"
             r.contains("دستی") -> "فروش دستی"
+            r.contains("مهلت") -> "پایان مهلت نگهداری"
             else -> "سایر"
         }
     }

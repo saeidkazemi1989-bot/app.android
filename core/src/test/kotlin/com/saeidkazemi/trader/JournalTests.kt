@@ -83,6 +83,7 @@ class JournalTests {
         assertEquals("حد سود", Performance.exitCategory("فعال شدن حد سود"))
         assertEquals("ضعیف شدن سیگنال", Performance.exitCategory("ضعیف شدن سیگنال (امتیاز 40)"))
         assertEquals("فروش دستی", Performance.exitCategory("فروش دستی"))
+        assertEquals("پایان مهلت نگهداری", Performance.exitCategory("پایان مهلت نگهداری 30 روزه (طبق بک‌تست)"))
         assertEquals("خبر منفی", Performance.exitCategory("خروج به‌خاطر خبر منفی مهم"))
     }
 
